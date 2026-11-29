@@ -9,6 +9,9 @@ using UnityEngine;
 [DefaultExecutionOrder(90)]
 public class CTalkCamera : MonoBehaviour
 {
+    private const float _PORTRAIT_LOOK_OFFSET = 0.28f;
+    private const float _PORTRAIT_FOV = 30f;
+
     [Header("대상")]
     [SerializeField] private CPlayer _player;
     [SerializeField] private LayerMask _groundMask = 1 << 3;
@@ -299,6 +302,14 @@ public class CTalkCamera : MonoBehaviour
             position.y = Mathf.Max(npcFeet.y + height * 0.95f, GetGroundHeight(position, npcFeet.y) + 0.6f);
             Vector3 look = body - Vector3.up * (viewHeight * 0.13f);
             return new SPose(position, look, _creatureFov, true);
+        }
+
+        if (_npc.PortraitDistance > 0f)
+        {
+            Vector3 head = _npc.GetHeadPosition();
+            Vector3 look = head - Vector3.up * _PORTRAIT_LOOK_OFFSET;
+            Vector3 position = head - d * _npc.PortraitDistance + right * (_side * _npcSide);
+            return new SPose(position, look, _PORTRAIT_FOV, true);
         }
 
         float cd = Mathf.Clamp(distance - 0.3f, _npcDistanceRange.x, _npcDistanceRange.y);

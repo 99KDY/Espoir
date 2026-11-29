@@ -6,6 +6,9 @@ using UnityEngine.Rendering;
 [DisallowMultipleComponent]
 public class CEnvironmentGradeMask : MonoBehaviour
 {
+    [Tooltip("NPC 원색 복원 카메라에서 맵 후처리를 제외합니다.")]
+    [SerializeField] private bool _excludeMapPost;
+
     private class CMaskRenderer
     {
         public Renderer renderer;
@@ -195,10 +198,12 @@ public class CEnvironmentGradeMask : MonoBehaviour
     /// 현재 카메라에 표시되는 캐릭터와 검의 본체 및 외곽선을 마스크 대상에 그립니다.
     /// </summary>
 
-    public static void DrawMasks(CommandBuffer command, Camera camera, Material maskMaterial)
+    public static void DrawMasks(CommandBuffer command, Camera camera, Material maskMaterial, bool mapPostOnly = false)
     {
         foreach (CEnvironmentGradeMask target in _TARGETS)
         {
+            if (mapPostOnly && !target._excludeMapPost) continue;
+
             foreach (CMaskRenderer item in target._RENDERERS)
             {
                 Renderer renderer = item.renderer;
