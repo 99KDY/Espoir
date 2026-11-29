@@ -264,13 +264,19 @@ public class CTitleManager : MonoBehaviour
 
     private static string GetRegionName(int stage)
     {
+        ESceneId? scene = GetStageScene(stage);
+        return scene.HasValue ? CSceneFlowManager.GetPlaceName(scene.Value) : $"스테이지 {stage}";
+    }
+
+    private static ESceneId? GetStageScene(int stage)
+    {
         return stage switch
         {
-            0 => "모래바람이 닿는 마을",
-            1 => "나태의 사막",
-            2 => "색욕의 정원",
-            3 => "오만의 성지",
-            _ => $"스테이지 {stage}"
+            0 => ESceneId.PradonaCamp,
+            1 => ESceneId.Desert,
+            2 => ESceneId.Garden,
+            3 => ESceneId.Tower,
+            _ => null
         };
     }
 
@@ -377,14 +383,7 @@ public class CTitleManager : MonoBehaviour
                 return;
             }
 
-            destination = data.CurrentStage switch
-            {
-                0 => ESceneId.PradonaCamp,
-                1 => ESceneId.Desert,
-                2 => ESceneId.Garden,
-                3 => ESceneId.Tower,
-                _ => null
-            };
+            destination = GetStageScene(data.CurrentStage);
         }
 
         if (!destination.HasValue || _sceneManager == null ||
