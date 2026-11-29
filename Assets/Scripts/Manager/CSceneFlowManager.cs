@@ -29,8 +29,9 @@ public partial class CSceneFlowManager : MonoBehaviour
     [SerializeField] private float _fadeDuration = 1f;
     [Header("페이드")]
     [SerializeField] private CanvasGroup _fadeGroup;
-    [Header("로딩 텍스트")]
+    [Header("로딩 화면")]
     [SerializeField] private TMP_Text _loadingText;
+    [SerializeField] private CLoadingScreenView _loadingView;
     #endregion
 
     #region Member Variable
@@ -145,15 +146,27 @@ public partial class CSceneFlowManager : MonoBehaviour
         yield return StartCoroutine(Co_FadeTo(1f, _fadeDuration));
 
         AsyncOperation op = SceneManager.LoadSceneAsync(sceneName);
-        _loadingText.gameObject.SetActive(true);
+        bool hasLoadingView = _loadingView != null;
+        if (hasLoadingView) _loadingView.Show(GetPlaceName(id));
+        else _loadingText.gameObject.SetActive(true);
         op.allowSceneActivation = false;
         while (op.progress < 0.9f)
         {
-            int percent = Mathf.FloorToInt(op.progress / 0.9f * 100f);
-            _loadingText.text = $"맵 불러오는 중… {percent}%";
+            if (hasLoadingView)
+            {
+                _loadingView.SetProgress(op.progress / 0.9f);
+            }
+            else
+            {
+                int percent = Mathf.FloorToInt(op.progress / 0.9f * 100f);
+                _loadingText.text = $"맵 불러오는 중… {percent}%";
+            }
+
             yield return null;
         }
-        _loadingText.text = "씬 준비 중…";
+
+        if (hasLoadingView) _loadingView.SetReady();
+        else _loadingText.text = "씬 준비 중…";
         CaptureLeavingPlayer();
         op.allowSceneActivation = true;
         while (op.isDone == false)
@@ -175,8 +188,22 @@ public partial class CSceneFlowManager : MonoBehaviour
         }
 
         yield return StartCoroutine(Co_FadeTo(0f, _fadeDuration));
+        if (hasLoadingView) _loadingView.Hide();
 
         CLogger.Success($"씬 로드 -> {sceneName}");
+    }
+
+    /// <summary>씬의 표시 이름을 반환합니다. 목적지 이름을 표시하지 않는 씬은 빈 문자열을 반환합니다.</summary>
+    public static string GetPlaceName(ESceneId id)
+    {
+        return id switch
+        {
+            ESceneId.PradonaCamp => "모래바람이 닿는 마을",
+            ESceneId.Desert => "나태의 사막",
+            ESceneId.Garden => "색욕의 정원",
+            ESceneId.Tower => "오만의 성지",
+            _ => string.Empty
+        };
     }
 
     private void OnDestroy()
