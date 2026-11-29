@@ -1,6 +1,7 @@
 ﻿using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using UnityEngine.Audio;
 
@@ -12,6 +13,8 @@ public class CTitleManager : MonoBehaviour
         public Button openButton;
         public Button deleteButton;
         public TMP_Text description;
+        public TMP_Text progress;
+        public RectTransform gauge;
     }
 
     [Header("메인 메뉴")]
@@ -20,10 +23,15 @@ public class CTitleManager : MonoBehaviour
     [SerializeField] private Button _settingButton;
     [SerializeField] private Button _quitButton;
 
+    [Header("타이틀 연출")]
+    [SerializeField] private CTitleScreenView _view;
+
     [Header("세이브 창")]
     [SerializeField] private CanvasGroup _saveCanvas;
     [SerializeField] private Button _saveBack;
     [SerializeField] private SlotView[] _saveSlots = new SlotView[3];
+    [SerializeField] private EBossClear _progressBosses =
+        EBossClear.Pigritia | EBossClear.Luxuria | EBossClear.Superbia;
 
     [Header("사운드 설정")]
     [SerializeField] private GameObject _settingCanvas;
@@ -42,6 +50,9 @@ public class CTitleManager : MonoBehaviour
 
     private const string BgmVolumeKey = "Espoir.Settings.BgmVolume";
     private const string SeVolumeKey = "Espoir.Settings.SeVolume";
+    private static readonly Color _SLOT_PROGRESS_COLOR = new Color(1f, 240f / 255f, 220f / 255f, 0.62f);
+    private static readonly Color _SLOT_EMPTY_COLOR = new Color(1f, 240f / 255f, 220f / 255f, 0.42f);
+    private static readonly Color _SLOT_ERROR_COLOR = new Color(1f, 158f / 255f, 168f / 255f, 1f);
 
     private CSceneFlowManager _sceneManager;
     private Action _confirmAction;
@@ -135,12 +146,26 @@ public class CTitleManager : MonoBehaviour
         _seSlider.onValueChanged.AddListener(_ => ApplyVolume());
         ApplyVolume();
 
-        _startButton.Select();
+        RefreshRecentSlot();
+        if (_view != null)
+        {
+            SetTitleMenu(false);
+            _view.BeginGate(() =>
+            {
+                SetTitleMenu(true);
+                _startButton.Select();
+            });
+        }
+        else
+        {
+            _startButton.Select();
+        }
     }
 
     void Update()
     {
-        if (_isStarting || !Input.GetKeyDown(KeyCode.Escape)) return;
+        if (_isStarting || Keyboard.current == null || !Keyboard.current.escapeKey.wasPressedThisFrame) return;
+        if (_view != null && _view.IsGate) return;
 
         if (_confirmCanvas.activeSelf)
             HideQuestion();
@@ -160,78 +185,117 @@ public class CTitleManager : MonoBehaviour
 
     private void RefreshSaveslot(int slot)
     {
-        if (!CSaveManager.Available(slot))
+        SlotView view = _saveSlots[slot];
+        bool hasFile = CSaveManager.Available(slot);
+        view.deleteButton.gameObject.SetActive(hasFile);
+        if (view.progress != null) view.progress.gameObject.SetActive(true);
+
+        if (hasFile && CSaveManager.GetData(slot, out CSaveData data))
         {
-            _saveSlots[slot].deleteButton.gameObject.SetActive(false);
-            _saveSlots[slot].openButton.interactable = true;
-            _saveSlots[slot].description.text = "빈 슬롯";
-        }
-        else if (CSaveManager.GetData(slot, out CSaveData data))
-        {
-            _saveSlots[slot].deleteButton.gameObject.SetActive(true);
-            _saveSlots[slot].openButton.interactable = true;
-            string region = data.CurrentStage switch
+            view.openButton.interactable = true;
+            string region = GetRegionName(data.CurrentStage);
+            string progress = GetBossProgress(data.BossClear, out float ratio);
+            if (CSaveManager.HasMigrationSaveWarning(slot)) progress = "저장 파일 업데이트 실패 · 플레이 가능";
+
+            view.description.color = Color.white;
+            view.description.gameObject.SetActive(true);
+            view.description.text = view.progress == null ? $"{region}\n<size=75%>{progress}</size>" : region;
+            if (view.progress != null)
             {
-                0 => "모래바람이 닿는 마을",
-                1 => "나태의 사막",
-                2 => "색욕의 정원",
-                3 => "오만의 성지",
-                _ => $"스테이지 {data.CurrentStage}"
-            };
-            int clearedCount = CGameManager.GetCompleteNumber(data.BossClear);
-            int totalCount = CGameManager.GetMaxCompleteNumberStatic();
-            if (CSaveManager.HasMigrationSaveWarning(slot))
-            {
-                _saveSlots[slot].description.text =
-                    $"{region}\n<size=75%>저장 파일 업데이트 실패 · 플레이 가능</size>";
+                view.progress.text = progress;
+                view.progress.color = _SLOT_PROGRESS_COLOR;
             }
-            else
+            if (view.gauge != null)
             {
-                _saveSlots[slot].description.text =
-                    $"{region}\n<size=75%>진척도 {clearedCount} / {totalCount}</size>";
+                view.gauge.parent.gameObject.SetActive(true);
+                view.gauge.anchorMax = new Vector2(ratio, 1f);
             }
+            return;
         }
-        else
+
+        string description = "빈 슬롯";
+        if (hasFile)
         {
-            _saveSlots[slot].deleteButton.gameObject.SetActive(true);
-            _saveSlots[slot].openButton.interactable = false;
             switch (CSaveManager.SaveErrorCode[slot])
             {
                 case -12:
-                    _saveSlots[slot].description.text = "파일 읽기 실패";
+                    description = "파일 읽기 실패";
                     break;
                 case -13:
-                    _saveSlots[slot].description.text = "파일 접근 실패";
+                    description = "파일 접근 실패";
                     break;
                 case -14:
-                    _saveSlots[slot].description.text = "파일 형식 오류";
+                    description = "파일 형식 오류";
                     break;
                 case 1:
-                    _saveSlots[slot].description.text = "빈 파일";
+                    description = "빈 파일";
                     break;
                 case 2:
-                    _saveSlots[slot].description.text = "버전 오류";
+                    description = "버전 오류";
                     break;
                 case 3:
-                    _saveSlots[slot].description.text = "스테이지 오류";
+                    description = "스테이지 오류";
                     break;
                 case 4:
-                    _saveSlots[slot].description.text = "아이템 데이터 오류";
+                    description = "아이템 데이터 오류";
                     break;
                 case 5:
-                    _saveSlots[slot].description.text = "장비 데이터 오류";
+                    description = "장비 데이터 오류";
                     break;
                 case 6:
-                    _saveSlots[slot].description.text = "퀵슬롯 데이터 오류";
+                    description = "퀵슬롯 데이터 오류";
                     break;
                 case 7:
-                    _saveSlots[slot].description.text = "퀘스트 데이터 오류";
+                    description = "퀘스트 데이터 오류";
                     break;
                 default:
-                    _saveSlots[slot].description.text = $": 알 수 없는 오류 - {CSaveManager.SaveErrorCode[slot]}";
+                    description = $"알 수 없는 오류 - {CSaveManager.SaveErrorCode[slot]}";
                     break;
             }
         }
+
+        view.openButton.interactable = !hasFile;
+        view.description.gameObject.SetActive(view.progress == null);
+        if (view.gauge != null) view.gauge.parent.gameObject.SetActive(false);
+        TMP_Text label = view.progress != null ? view.progress : view.description;
+        label.text = view.progress != null ? $"<size=108%>{description}</size>" : description;
+        label.color = hasFile ? _SLOT_ERROR_COLOR : _SLOT_EMPTY_COLOR;
+    }
+
+    private static string GetRegionName(int stage)
+    {
+        return stage switch
+        {
+            0 => "모래바람이 닿는 마을",
+            1 => "나태의 사막",
+            2 => "색욕의 정원",
+            3 => "오만의 성지",
+            _ => $"스테이지 {stage}"
+        };
+    }
+
+    private string GetBossProgress(EBossClear cleared, out float ratio)
+    {
+        int count = CGameManager.GetCompleteNumber(cleared & _progressBosses);
+        int total = CGameManager.GetCompleteNumber(_progressBosses);
+        ratio = total > 0 ? (float)count / total : 0f;
+        return $"진척도 {count} / {total}";
+    }
+
+    private void RefreshRecentSlot()
+    {
+        if (_view == null) return;
+
+        int slot = CSaveManager.RecentSlot;
+        if (slot >= 0) CSaveManager.RefreshData(slot);
+        if (slot < 0 || !CSaveManager.Available(slot) || !CSaveManager.GetData(slot, out CSaveData data))
+        {
+            _view.SetRecent(false, "", "", "", 0f);
+            return;
+        }
+
+        string progress = GetBossProgress(data.BossClear, out float ratio);
+        _view.SetRecent(true, $"슬롯 {slot + 1:00}", GetRegionName(data.CurrentStage), progress, ratio);
     }
 
     private void ApplyVolume()
@@ -247,7 +311,8 @@ public class CTitleManager : MonoBehaviour
 
     private void SetTitleMenu(bool visible)
     {
-        _titleMenu.alpha = visible ? 1f : 0f;
+        if (_view != null) _view.ShowMenu(visible);
+        else _titleMenu.alpha = visible ? 1f : 0f;
         _titleMenu.interactable = visible;
         _titleMenu.blocksRaycasts = visible;
     }
@@ -347,6 +412,7 @@ public class CTitleManager : MonoBehaviour
             return;
         }
 
+        if (useSaveData) CSaveManager.SetRecentSlot(slot);
         _saveCanvas.interactable = false;
         _saveCanvas.blocksRaycasts = false;
     }
@@ -409,6 +475,7 @@ public class CTitleManager : MonoBehaviour
         if (CSaveManager.DeleteData(slot))
         {
             RefreshSaveslot(slot);
+            RefreshRecentSlot();
             _saveSlots[slot].openButton.Select();
         }
         else

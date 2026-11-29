@@ -296,6 +296,7 @@ public static class CSaveManager
     private readonly static bool _isPersist = true;
 #endif
     public readonly static int Version = 5;
+    private const string _RECENT_SLOT_KEY = "Espoir.Save.RecentSlot";
 
     public static int MaxSaveSlot
     {
@@ -376,7 +377,51 @@ public static class CSaveManager
         }
         return _saveFlag;
     }
+
+    /// <summary>
+    /// 마지막으로 저장했거나 타이틀에서 이어하기를 시작한 슬롯 번호입니다. 기록이 없으면 -1입니다.
+    /// </summary>
+    public static int RecentSlot
+    {
+        get
+        {
+            int slot = PlayerPrefs.GetInt(_RECENT_SLOT_KEY, -1);
+            return slot >= 0 && slot < _maxSaveSlot ? slot : -1;
+        }
+    }
+
+    /// <summary>
+    /// 최근 슬롯 번호를 기록합니다.
+    /// </summary>
+    public static void SetRecentSlot(int index)
+    {
+        if (index < 0 || index >= _maxSaveSlot) return;
+        if (RecentSlot != index) WriteRecentSlot(index);
+    }
+
+    private static void WriteRecentSlot(int? slot)
+    {
+        try
+        {
+            if (slot.HasValue) PlayerPrefs.SetInt(_RECENT_SLOT_KEY, slot.Value);
+            else PlayerPrefs.DeleteKey(_RECENT_SLOT_KEY);
+            PlayerPrefs.Save();
+        }
+        catch (PlayerPrefsException ex)
+        {
+            CLogger.Warn($"최근 저장 슬롯 갱신 실패: {ex.Message}");
+        }
+    }
+
+    /// <summary>슬롯에 저장하고 성공하면 최근 슬롯 번호를 갱신합니다.</summary>
     public static bool SaveData(int index, CSaveData data)
+    {
+        if (!WriteSaveData(index, data)) return false;
+        SetRecentSlot(index);
+        return true;
+    }
+
+    private static bool WriteSaveData(int index, CSaveData data)
     {
         if (index < 0 || index >= _maxSaveSlot)
         {
@@ -461,7 +506,7 @@ public static class CSaveManager
                     _saveData[index] = loadedData;
                     if (migrated)
                     {
-                        _migrationSaveFailed[index] = !SaveData(index, loadedData);
+                        _migrationSaveFailed[index] = !WriteSaveData(index, loadedData);
 
                         if (!_migrationSaveFailed[index])
                         {
@@ -669,13 +714,15 @@ public static class CSaveManager
             _saveData[index] = null;
             _saveDataErrorCode[index] = -10;
             _saveFlag &= ~(ESaveSlot)(1 << index);
-            return true;
         }
         catch (Exception ex)
         {
             CLogger.Error($"{index} : 삭제 오류 - {ex.Message}");
             return false;
         }
+
+        if (RecentSlot == index) WriteRecentSlot(null);
+        return true;
     }
 
     public static bool Available(int index)
