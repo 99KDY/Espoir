@@ -144,7 +144,7 @@ GitHub으로 소스와 Unity 에셋을 함께 관리했습니다.
 | 테스트에서 드러난 문제 | 반영한 변경 |
 | --- | --- |
 | 회복 아이템 네 종류를 퀵슬롯에서 연달아 사용하면 위험 구간을 쉽게 넘길 수 있음 | [회복 아이템 4종에 15초 공용 쿨타임](https://github.com/OzPandoraProject/Espoir/commit/2e4bfcf) |
-| 벨리알의 기본 검 내려찍기 범위가 넓어 회피 부담이 큼 | [기본 내려찍기 범위 조정](https://github.com/OzPandoraProject/Espoir/commit/a27e34e) |
+| 벨리알의 무적패턴 등이 불합리하다는 피드백 | [무적패턴 중 주요 버프 지속시간 유지](https://github.com/OzPandoraProject/Espoir/commit/a27e34e) |
 | 탐욕의 항아리 세트가 공격과 생존에 모두 강함 | [회복 효과는 유지하고 3세트 공격력 보너스는 25%에서 20%로 조정](https://github.com/OzPandoraProject/Espoir/commit/e0d43d6) |
 | 보스에 도전하기 전 상태를 다시 불러올 수 있는 저장 지점이 필요함 | [보스 소환 전 자동저장 추가](https://github.com/OzPandoraProject/Espoir/commit/e0f838c) |
 
