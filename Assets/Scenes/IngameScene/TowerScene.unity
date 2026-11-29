@@ -3538,6 +3538,14 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4859395673859321370, guid: 5ae5fa340ec63cc498710ac69fb338b8, type: 3}
+      propertyPath: _texture
+      value: 
+      objectReference: {fileID: 2800000, guid: 2c425b42dc8e413fb589f40767318c26, type: 3}
+    - target: {fileID: 4859395673859321370, guid: 5ae5fa340ec63cc498710ac69fb338b8, type: 3}
+      propertyPath: m_Material
+      value: 
+      objectReference: {fileID: 2100000, guid: dc12530d48de4fe69aa2007a22dc4710, type: 2}
     - target: {fileID: 4991459883291792681, guid: 5ae5fa340ec63cc498710ac69fb338b8, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -3594,14 +3602,6 @@ PrefabInstance:
       propertyPath: _player
       value: 
       objectReference: {fileID: 472875770}
-    - target: {fileID: 4859395673859321370, guid: 5ae5fa340ec63cc498710ac69fb338b8, type: 3}
-      propertyPath: _texture
-      value:
-      objectReference: {fileID: 2800000, guid: 2c425b42dc8e413fb589f40767318c26, type: 3}
-    - target: {fileID: 4859395673859321370, guid: 5ae5fa340ec63cc498710ac69fb338b8, type: 3}
-      propertyPath: m_Material
-      value:
-      objectReference: {fileID: 2100000, guid: dc12530d48de4fe69aa2007a22dc4710, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4323,7 +4323,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _npcId: pride_statue
   _displayName: "\uC624\uB9CC\uC758 \uC870\uAC01\uC0C1"
-  _title: "\uBCA8\uB9AC\uC5D8\uC758 \uBD09\uC778"
+  _title: "\uBCA8\uB9AC\uC54C\uC758 \uBD09\uC778"
   _overrideTopicOpening: 0
   _topicOpening: 0
   _dialogueBgm: 5
@@ -5004,9 +5004,17 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8670983954707699309, guid: 6333a78c10505134eae8bdf1aeabc36e, type: 3}
+      propertyPath: _name
+      value: "\uBCA8\uB9AC\uC54C"
+      objectReference: {fileID: 0}
+    - target: {fileID: 8670983954707699309, guid: 6333a78c10505134eae8bdf1aeabc36e, type: 3}
       propertyPath: _arena
       value: 
       objectReference: {fileID: 641608243}
+    - target: {fileID: 8670983954707699309, guid: 6333a78c10505134eae8bdf1aeabc36e, type: 3}
+      propertyPath: _nickname
+      value: "\uC624\uB9CC\uC758 \uAD70\uC8FC"
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5938,7 +5946,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2890083417965387128, guid: e7b1688390e5bf74993d0ba98eec2503, type: 3}
       propertyPath: m_text
-      value: "\uBCA8\uB9AC\uC5D8"
+      value: "\uBCA8\uB9AC\uC54C"
       objectReference: {fileID: 0}
     - target: {fileID: 2934560829921315634, guid: e7b1688390e5bf74993d0ba98eec2503, type: 3}
       propertyPath: m_IsActive

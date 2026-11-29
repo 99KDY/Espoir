@@ -607,8 +607,8 @@ MonoBehaviour:
   _statusEffectAnchor: {fileID: 0}
   _statusEffectOffset: {x: 0, y: 0, z: 0}
   _statusEffectRadius: 1
-  _name: 
-  _nickname: 
+  _name: "\uBCA8\uB9AC\uC54C"
+  _nickname: "\uC624\uB9CC\uC758 \uAD70\uC8FC"
   _targetStatSO: {fileID: 0}
   _dropCount: 3
   _drops:
