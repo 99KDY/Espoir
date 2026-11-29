@@ -46,7 +46,7 @@ MonoBehaviour:
   _reportNpcId: andras
   _prerequisite: {fileID: 11400000, guid: fd279e55cc1b3d84e8ab486be4128c0e, type: 2}
   _requiredBosses: 0
-  _bossClearReward: 0
+  _bossClearReward: 32
   _acceptSubtitles:
   - delay: 1
     speaker: "\uD504\uB77C\uB3C4\uB098"
