@@ -28,6 +28,9 @@ MonoBehaviour:
   smoothWidth:
     overrideState: 0
     value: 0.01
+  characterAmount:
+    overrideState: 1
+    value: 0.025
 --- !u!114 &-242650455929196466
 MonoBehaviour:
   m_ObjectHideFlags: 3

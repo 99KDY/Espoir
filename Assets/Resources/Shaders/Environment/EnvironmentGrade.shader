@@ -6,6 +6,8 @@ Shader "Hidden/Espoir/EnvironmentGrade"
 
     TEXTURE2D_SAMPLER2D(_MainTex, sampler_MainTex);
     TEXTURE2D_SAMPLER2D(_CharacterMask, sampler_CharacterMask);
+    TEXTURE2D_SAMPLER2D(_NpcPostMask, sampler_NpcPostMask);
+    TEXTURE2D_SAMPLER2D(_NpcPostColor, sampler_NpcPostColor);
     float4 _Grade;
     float3 _ShadowTone;
     float3 _HighlightTone;
@@ -16,6 +18,10 @@ Shader "Hidden/Espoir/EnvironmentGrade"
     {
         float3 source = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, i.texcoord).rgb;
         float2 maskUV = HeatHazeSample(i.texcoord).xy;
+        #if defined(RESTORE_NPC_COLOR)
+        if (SAMPLE_TEXTURE2D(_NpcPostMask, sampler_NpcPostMask, maskUV).r > 0.5)
+            return SAMPLE_TEXTURE2D(_NpcPostColor, sampler_NpcPostColor, maskUV);
+        #endif
         float mask = SAMPLE_TEXTURE2D(_CharacterMask, sampler_CharacterMask, maskUV).r;
         [branch]
         if (mask >= 1.0) return float4(source, 1.0);
@@ -46,6 +52,7 @@ Shader "Hidden/Espoir/EnvironmentGrade"
             HLSLPROGRAM
             #pragma vertex VertDefault
             #pragma fragment Frag
+            #pragma multi_compile_local __ RESTORE_NPC_COLOR
             ENDHLSL
         }
     }

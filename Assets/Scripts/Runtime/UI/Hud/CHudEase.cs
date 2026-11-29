@@ -14,6 +14,9 @@ public static class CHudEase
     /// <summary>CSS ease-out = cubic-bezier(0, 0, .58, 1).</summary>
     public static float EaseOut(float t) => Bezier(0f, 0f, 0.58f, 1f, t);
 
+    /// <summary>타이틀 메뉴가 빠르게 움직인 뒤 부드럽게 멈추는 곡선입니다.</summary>
+    public static float TitleEaseOut(float t) => Bezier(0.2f, 0.8f, 0.2f, 1f, t);
+
     /// <summary>CSS ease-in = cubic-bezier(.42, 0, 1, 1).</summary>
     public static float EaseIn(float t) => Bezier(0.42f, 0f, 1f, 1f, t);
 

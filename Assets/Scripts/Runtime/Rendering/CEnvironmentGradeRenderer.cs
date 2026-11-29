@@ -3,6 +3,7 @@ using UnityEngine.Rendering.PostProcessing;
 
 public sealed class CEnvironmentGradeRenderer : PostProcessEffectRenderer<CEnvironmentGrade>
 {
+    private const string _RESTORE_NPC_COLOR = "RESTORE_NPC_COLOR";
     private static readonly int _GRADE = Shader.PropertyToID("_Grade");
     private static readonly int _SHADOW_TONE = Shader.PropertyToID("_ShadowTone");
     private static readonly int _HIGHLIGHT_TONE = Shader.PropertyToID("_HighlightTone");
@@ -11,11 +12,13 @@ public sealed class CEnvironmentGradeRenderer : PostProcessEffectRenderer<CEnvir
     private static readonly int _CHARACTER_MASK = Shader.PropertyToID("_CharacterMask");
     private static readonly int _HEAT_HAZE = Shader.PropertyToID("_HeatHaze");
     private static readonly int _HEAT_HAZE_TIME = Shader.PropertyToID("_HeatHazeTime");
+    private static readonly int _NPC_MASK = Shader.PropertyToID("_NpcPostMask");
 
     private Shader _shader;
     private Material _maskMaterial;
     private Camera _camera;
     private PostProcessLayer _layer;
+    private CNpcPostColor _npcPostColor;
 
     /// <summary>
     /// 색 보정에 사용할 셰이더를 저장합니다.
@@ -78,24 +81,34 @@ public sealed class CEnvironmentGradeRenderer : PostProcessEffectRenderer<CEnvir
             context.command.ClearRenderTarget(false, true, Color.clear);
             CEnvironmentGradeMask.DrawMasks(context.command, context.camera, _maskMaterial);
             context.command.SetGlobalTexture(_CHARACTER_MASK, _CHARACTER_MASK);
-        }
-
-        else
-        {
-            context.command.SetGlobalTexture(_CHARACTER_MASK, Texture2D.blackTexture);
-        }
-
-        if (hasMask)
-        {
             SetMaskCoordinates(context, sheet);
         }
 
         else
         {
+            context.command.SetGlobalTexture(_CHARACTER_MASK, Texture2D.blackTexture);
             sheet.properties.SetVector(_HEAT_HAZE, Vector4.zero);
         }
 
+        bool restoreNpcs = hasMask && _npcPostColor != null && _npcPostColor.isActiveAndEnabled;
+        if (restoreNpcs)
+        {
+            context.GetScreenSpaceTemporaryRT(
+                context.command, _NPC_MASK, 0, RenderTextureFormat.R8, RenderTextureReadWrite.Linear
+            );
+            context.command.SetRenderTarget(_NPC_MASK);
+            context.command.ClearRenderTarget(false, true, Color.clear);
+            CEnvironmentGradeMask.DrawMasks(context.command, context.camera, _maskMaterial, true);
+            sheet.EnableKeyword(_RESTORE_NPC_COLOR);
+        }
+        else
+        {
+            sheet.DisableKeyword(_RESTORE_NPC_COLOR);
+        }
+
         context.command.BlitFullscreenTriangle(context.source, context.destination, sheet, 0);
+
+        if (restoreNpcs) context.command.ReleaseTemporaryRT(_NPC_MASK);
 
         if (hasMask)
         {
@@ -109,6 +122,7 @@ public sealed class CEnvironmentGradeRenderer : PostProcessEffectRenderer<CEnvir
         {
             _camera = context.camera;
             _layer = _camera.GetComponent<PostProcessLayer>();
+            _npcPostColor = _camera.GetComponent<CNpcPostColor>();
         }
 
         CToonPost toon = _layer != null ? _layer.GetSettings<CToonPost>() : null;

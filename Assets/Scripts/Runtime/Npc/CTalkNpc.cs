@@ -25,6 +25,8 @@ public class CTalkNpc : MonoBehaviour
     [Tooltip("석상처럼 큰 NPC: 받침부터 꼭대기까지 한 화면에 담는 대화 카메라를 씀")]
     [SerializeField] private bool _isLarge;
     [SerializeField] private bool _isCreature;
+    [Tooltip("머리를 기준으로 잡는 대화 카메라 거리. 0이면 기본 구도를 사용합니다.")]
+    [SerializeField, Min(0f)] private float _portraitDistance;
     [SerializeField, Min(0.1f)] private float _creatureHeight = 1.2f;
     [SerializeField] private Transform _bodyBone;
     [SerializeField] private CTalkScriptSO _script;
@@ -79,6 +81,7 @@ public class CTalkNpc : MonoBehaviour
     public float TalkRadius => _talkRadius;
     public bool IsLarge => _isLarge;
     public bool IsCreature => _isCreature;
+    public float PortraitDistance => _portraitDistance;
     public float CreatureHeight => _creatureHeight;
 
     public bool IsTalking => _talker != null;
