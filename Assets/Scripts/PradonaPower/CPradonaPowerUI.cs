@@ -33,7 +33,7 @@ public class CPradonaPowerUI : MonoBehaviour
 
     private readonly string[] _names =
     {
-        "질투", "탐욕", "나태", "식욕", "색욕", "분노"
+        "인비디아", "아바리치아", "아체디아", "구라", "룩수리아", "이라"
     };
 
     // 팀 HUD의 효과 설명을 바탕으로 작성한 선택창 문구입니다.
@@ -201,7 +201,7 @@ public class CPradonaPowerUI : MonoBehaviour
 
         if (_noticeUntil > Time.unscaledTime)
         {
-            _selectionCountText.text += $"\n최대 {_displayedMaxSelected}개까지 선택할 수 있습니다.";
+            _selectionCountText.text += $" 최대 {_displayedMaxSelected}개까지만!";
         }
         // _applyButton.interactable = CanEdit() && CountSelected() <= MaxSelected;
     }

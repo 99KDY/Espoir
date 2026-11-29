@@ -41,7 +41,7 @@ public class CTalkChoice
 public class CTalkNode
 {
     public string id;
-    public string[] lines;
+    [TextArea(1, 5)] public string[] lines;
     public string ask;
     public CTalkChoice[] choices;
     public string next;

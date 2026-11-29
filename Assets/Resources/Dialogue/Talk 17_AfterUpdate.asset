@@ -1,0 +1,108 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2a9cfc51bb93f24eab9de60c80fcaf6, type: 3}
+  m_Name: Talk 17_AfterUpdate
+  m_EditorClassIdentifier: 
+  _startNode: offer
+  _summonedStartNode: 
+  _nodes:
+  - id: offer
+    lines:
+    - "\uC774\uC81C \uB9C8\uC9C0\uB9C9\uC774\uB2E4 \uC9C8\uD22C."
+    - "\uC624\uB9CC\uC758 \uAD70\uC8FC \uBCA8\uB9AC\uC54C\uB9CC \uCC98\uCE58\uB41C\uB2E4\uBA74.."
+    - "\uB124\uB144\uC758 \uBCF5\uC218\uB294 5\uD560\uC740 \uB9C8\uCE5C \uAC83\uC774\uACA0\uC9C0."
+    - "\uC544\uB2C8, \uC5B4\uCA4C\uBA74 \uBCF5\uC218\uAC00 \uC544\uB2D0 \uC218\uB3C4
+      \uC788\uC744 \uAC83\uC774\uB2E4."
+    - "\uB098\uB294 \uB124\uB144\uC774 \uBCA8\uB9AC\uC54C\uC744 \uCC98\uCE58\uD55C\uB2E4\uBA74
+      \uADF8 \uC774\uD6C4\uC5D0 \uB124\uB144\uACFC \uC2F8\uC6B8 \uAC83\uC774\uB2E4."
+    - "\uD5C8\uB098 \uADF8\uAC83\uC740 \uB098\uC911\uC758 \uC990\uAC70\uC6C0\uC73C\uB85C
+      \uBBF8\uB8E8\uBA74 \uB420 \uD130."
+    - "\uD55C\uB54C \uAD70\uC8FC\uC600\uC9C0\uB9CC \uAD70\uC8FC\uAC00 \uC544\uB2CC
+      \uC790\uC5EC."
+    ask: "\uB124 \uC190\uC73C\uB85C \uBAA8\uB4E0 \uAC78 \uB05D\uB0B4\uB77C."
+    choices:
+    - text: "\uC218\uB77D\uD558\uAE30"
+      to: accepted
+      questAction: 1
+    - text: "\uB098\uC911\uC5D0"
+      to: bye
+      questAction: 0
+    next: 
+    end: 0
+    dest: 
+  - id: report
+    lines:
+    - "\uB05D\uB0AC\uAD70."
+    - "\uC624\uB9CC\uD55C \uC790\uB294 \uC0AC\uB77C\uC84C\uB2E4."
+    - "\uADF8\uB9AC\uACE0 \uB9C8\uC9C0\uB9C9\uC73C\uB85C \uB108\uC640 \uB098\uC758
+      \uC2F8\uC6C0\uC774 \uC2DC\uC791\uB418\uACA0\uC9C0."
+    - "\uBD80\uB124\uB4E0 \uC790\uAC04\uC774\uB4E0... \uD655\uC2E4\uD55C \uAC74 \uC624\uB9CC\uAE4C\uC9C0
+      \uCC98\uCE58\uD55C \uADF8\uAC83\uB4E4\uC740 \uB354 \uC774\uC0C1 \uB124 \uC801\uC218\uAC00
+      \uC544\uB2C8\uC9C0."
+    - "\uC790, \uC900\uBE44\uB418\uC5C8\uB098?"
+    ask: 
+    choices:
+    - text: "\uC544\uB2C8, \uD504\uB77C\uB3C4\uB098\uB97C \uCC3E\uC544\uC57C \uD55C\uB2E4."
+      to: done
+      questAction: 2
+    next: 
+    end: 0
+    dest: 
+  - id: accepted
+    lines:
+    - "\uAC00\uB77C. \uADF8\uB9AC\uACE0 \uBAA8\uB4E0 \uAD70\uC8FC\uB4E4\uC758 \uAD70\uC8FC\uB97C
+      \uCC98\uCE58\uD558\uB77C."
+    - "\uB124\uB144\uC758 \uB9C8\uC9C0\uB9C9 \uBCF5\uC218\uB3C4 \uB05D\uC774 \uBCF4\uC778\uB2E4."
+    ask: 
+    choices: []
+    next: 
+    end: 1
+    dest: 
+  - id: progress
+    lines:
+    - "\uC2A4\uC2A4\uB85C\uB97C \uC9C0\uD61C\uB86D\uB2E4\uACE0 \uC5EC\uAE30\uB294
+      \uC0AC\uB78C\uC744 \uBCF4\uC558\uB098? \uD06C\uD06D. \uADF8\uBCF4\uB2E4 \uC6B0\uB454\uD55C
+      \uC790\uAC00 \uB354 \uD76C\uB9DD\uC774 \uC788\uACA0\uAD70."
+    ask: 
+    choices: []
+    next: 
+    end: 1
+    dest: 
+  - id: done
+    lines:
+    - "\uD504\uB77C\uB3C4\uB098.. \uC544, \uB124 \uC606\uC5D0 \uC788\uB358 \uADF8
+      \uC778\uAC04 \uC544\uC774\uB97C \uB9D0\uD558\uB294 \uAC83\uC774\uB0D0."
+    - "\uD5DB\uB41C \uC9D3\uC774\uB2E4. \uADF8\uAC83\uC774 \uB124 \uC606\uC5D0 \uC788\uB4E0
+      \uC5C6\uB4E0 \uB108\uC640 \uD558\uB4F1 \uC4F8\uBAA8\uC5C6\uB294 \uC77C\uC774\uB2E4."
+    - "\uD5C8\uB098 \uADF8\uAC83\uC774 \uC5C6\uB2E4\uBA74 \uB124\uAC00 \uB098\uC640
+      \uC2F8\uC6CC \uC904 \uAC83 \uAC19\uC9C4 \uC54A\uAD70."
+    - "\uBE68\uB9AC \uCC3E\uACE0 \uC640\uB77C."
+    - "[\uD604\uC7AC \uAC1C\uBC1C\uB41C \uBD80\uBD84\uC740 \uC5EC\uAE30\uAE4C\uC9C0\uC785\uB2C8\uB2E4! "
+    ask: 
+    choices: []
+    next: 
+    end: 1
+    dest: 
+  - id: bye
+    lines:
+    - "\uD06C\uB989...."
+    ask: 
+    choices: []
+    next: 
+    end: 1
+    dest: 
+  _questLink:
+    quest: {fileID: 11400000, guid: 3790ee454b408094d9057cca7a07ef21, type: 2}
+    offerNode: offer
+    progressNode: progress
+    reportNode: report
+    doneNode: done

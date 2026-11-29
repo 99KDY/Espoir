@@ -17,7 +17,7 @@ MonoBehaviour:
   _nodes:
   - id: hello
     lines: []
-    ask: "\uc624\ub9cc\uc758 \uad70\uc8fc \ubca8\ub9ac\uc5d8\uc744 \uc18c\ud658\ud558\uc2dc\uaca0\uc2b5\ub2c8\uae4c?"
+    ask: "\uc624\ub9cc\uc758 \uad70\uc8fc \ubca8\ub9ac\uc54c\uc744 \uc18c\ud658\ud558\uc2dc\uaca0\uc2b5\ub2c8\uae4c?"
     choices:
     - text: "\uc608"
       to: yes
@@ -44,7 +44,7 @@ MonoBehaviour:
     dest: ""
   - id: awake
     lines: []
-    ask: "\ubca8\ub9ac\uc5d8\uc744 \ub2e4\uc2dc \uc7a0\uc7ac\uc6b0\uc2dc\uaca0\uc2b5\ub2c8\uae4c?"
+    ask: "\ubca8\ub9ac\uc54c\uc744 \ub2e4\uc2dc \uc7a0\uc7ac\uc6b0\uc2dc\uaca0\uc2b5\ub2c8\uae4c?"
     choices:
     - text: "\uc7a0\uc7ac\uc6b4\ub2e4"
       to: sleep
