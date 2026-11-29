@@ -57,7 +57,7 @@ MonoBehaviour:
     text: .....
   - delay: 0
     speaker: "\uD504\uB77C\uB3C4\uB098"
-    text: "\uBD80\uB514 \uB2E4\uCE58\uC9C0 \uB9C8\uC138\uC694. \uB808\uBE44\uC544\uB2D8."
+    text: "\uBD80\uB514 \uB2E4\uCE58\uC9C0 \uB9C8\uC138\uC694. \uB808\uBE44\uC544 \uB2D8."
   - delay: 0
     speaker: "\uB808\uBE44\uC544"
     text: "..\uADF8\uB798. \uACE0\uB9D9\uB2E4."

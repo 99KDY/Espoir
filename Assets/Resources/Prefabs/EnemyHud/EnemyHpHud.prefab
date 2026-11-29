@@ -259,7 +259,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _boss: {fileID: 0}
   _player: {fileID: 0}
-  _bossName: "\uBCA8\uB9AC\uC5D8"
+  _bossName: "\uBCA8\uB9AC\uC54C"
   _bossTitle: "\uC624\uB9CC\uC758 \uAD70\uC8FC"
   _showRange: 15
   _hideRange: 22

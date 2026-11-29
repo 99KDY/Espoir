@@ -2917,7 +2917,7 @@ PrefabInstance:
       objectReference: {fileID: 472875770}
     - target: {fileID: 8077093514111060032, guid: 5ae5fa340ec63cc498710ac69fb338b8, type: 3}
       propertyPath: _bossName
-      value: "\uBCA8\uB9AC\uC5D8"
+      value: "\uBCA8\uB9AC\uC54C"
       objectReference: {fileID: 0}
     - target: {fileID: 8077093514111060032, guid: 5ae5fa340ec63cc498710ac69fb338b8, type: 3}
       propertyPath: _bossTitle

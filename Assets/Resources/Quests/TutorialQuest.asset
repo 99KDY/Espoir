@@ -205,7 +205,7 @@ MonoBehaviour:
   - id: rush
     kind: 4
     text: "\uB099\uC778\uC774 \uAF49 \uCC2C \uD5C8\uC218\uC544\uBE44\uB97C E\uB85C"
-    hint: "\uB9DE\uD788\uBA74 \uB300\uAE30\uC2DC\uAC04\uC774 3\uCD08 \uC904\uC5B4\uC694"
+    hint: "\uB9DE\uD788\uBA74 \uB300\uAE30 \uC2DC\uAC04\uC774 3\uCD08 \uC904\uC5B4\uC694"
     count: 1
     enemy: {fileID: 0}
     boss: 0
