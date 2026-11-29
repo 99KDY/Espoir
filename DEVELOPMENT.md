@@ -101,7 +101,7 @@ GitHub으로 소스와 Unity 에셋을 함께 관리했습니다.
 2. 그 비율로 검의 이동 거리와 플레이어 위치를 각각 보간합니다.
 3. 교차 시점의 플레이어 위치를 오른쪽 축에 투영해, 경로 중심에서 벗어난 거리가 공격 폭의 절반 이내이고 검이 유효 길이 안에 있을 때만 피격을 처리합니다.
 
-![검 투사체 판정 순서: 진행축 교차 확인, 교차 시점의 위치 보간, 좌우 폭 확인](./docs/images/espoir-sword-hit-diagram.png)
+<a href="./docs/images/espoir-sword-hit-diagram.png"><img src="./docs/images/espoir-sword-hit-diagram.png" width="520" alt="검 투사체 판정 순서: 진행축 교차 확인, 교차 시점의 위치 보간, 좌우 폭 확인"></a>
 
 *그림은 검이 플레이어를 앞질러 가는 예시입니다. 실제 판정은 두 위치가 진행축에서 교차할 때 교차 시점의 좌우 폭과 검의 유효 길이를 함께 확인합니다.*
 
