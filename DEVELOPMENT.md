@@ -77,7 +77,7 @@ GitHub으로 소스와 Unity 에셋을 함께 관리했습니다.
 
 교차 공격은 바닥 경고를 더 오래 보여주되, 할퀴는 동작의 속도는 유지해야 했습니다. Animator 전체 속도를 낮추면 할퀴는 동작도 느려지고, 모션·이펙트·판정에 각각 지연을 넣으면 경고 시간을 바꿀 때마다 세 곳을 고쳐야 합니다.
 
-그래서 실제로 흐른 시간이 **원래 공격의 어느 시점에 해당하는지** 구간별로 계산했습니다. 예고 구간에서는 원래 공격 시간이 더 천천히 흐르게 하고, 할퀴는 구간은 기존 속도를 유지했습니다. 모션·이펙트·피격 판정은 모두 이렇게 계산한 시점을 사용합니다. 기본 교차 공격 설정에서는 공격 시작부터 타격까지 걸리는 시간이 약 **0.35초에서 1.04초**로 늘어났습니다.
+그래서 실제로 흐른 시간이 **원래 공격의 어느 시점에 해당하는지** 구간별로 계산했습니다. 예고 구간을 늘리고, 할퀴는 동작은 원래 속도로 이어가다가 타격 순간에만 잠시 0.5배속으로 재생했습니다. 모션·이펙트·피격 판정은 모두 이렇게 계산한 시점을 사용합니다. 기본 교차 공격 설정에서는 공격 시작부터 타격까지 걸리는 시간이 약 **0.35초에서 1.04초**로 늘어났습니다.
 
 ![가모리 교차공격: 왼쪽은 직사각형 바닥 경고, 오른쪽은 X자 공격 모션](./docs/images/espoir-gamori-cross-attack.png)
 
@@ -101,7 +101,7 @@ GitHub으로 소스와 Unity 에셋을 함께 관리했습니다.
 2. 그 비율로 검의 이동 거리와 플레이어 위치를 각각 보간합니다.
 3. 교차 시점의 플레이어 위치를 오른쪽 축에 투영해, 경로 중심에서 벗어난 거리가 공격 폭의 절반 이내이고 검이 유효 길이 안에 있을 때만 피격을 처리합니다.
 
-<a href="./docs/images/espoir-sword-hit-diagram.png"><img src="./docs/images/espoir-sword-hit-diagram.png" width="520" alt="검 투사체 판정 순서: 진행축 교차 확인, 교차 시점의 위치 보간, 좌우 폭 확인"></a>
+<a href="./docs/images/espoir-sword-hit-diagram.png"><img src="./docs/images/espoir-sword-hit-diagram.png" width="320" alt="검 투사체 판정 순서: 진행축 교차 확인, 교차 시점의 위치 보간, 좌우 폭 확인"></a>
 
 *그림은 검이 플레이어를 앞질러 가는 예시입니다. 실제 판정은 두 위치가 진행축에서 교차할 때 교차 시점의 좌우 폭과 검의 유효 길이를 함께 확인합니다.*
 
@@ -135,7 +135,7 @@ GitHub으로 소스와 Unity 에셋을 함께 관리했습니다.
 
 검기와 대시의 빛 번짐도 장면 전체에 강한 블룸을 거는 대신 플레이어 이펙트를 전용 레이어와 카메라로 그려 합성했습니다. 원본 장면의 깊이를 사용해 벽 뒤 이펙트가 가려지도록 했습니다. 이펙트의 빛 번짐을 따로 조절할 수 있지만, 화면을 추가로 그려 흐림 처리를 해야 합니다. 이펙트가 여러 개 겹칠 때 GPU 비용이 얼마나 늘어나는지는 아직 측정하지 않았습니다.
 
-코드: [CUiSrgbComposite](./Assets/Scripts/Runtime/UI/Hud/CUiSrgbComposite.cs) · [CChapter2BloomRenderer](./Assets/Scripts/Runtime/Rendering/CChapter2BloomRenderer.cs)
+코드: [CUiSrgbComposite](./Assets/Scripts/Runtime/UI/Hud/CUiSrgbComposite.cs) · [CPlayerEffectRenderer](./Assets/Scripts/Runtime/Player/Effects/CPlayerEffectRenderer.cs)
 
 ## 6. QA 재현과 수정
 
