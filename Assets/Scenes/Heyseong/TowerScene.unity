@@ -2900,6 +2900,14 @@ PrefabInstance:
       propertyPath: _player
       value: 
       objectReference: {fileID: 472875770}
+    - target: {fileID: 4859395673859321370, guid: 5ae5fa340ec63cc498710ac69fb338b8, type: 3}
+      propertyPath: _texture
+      value:
+      objectReference: {fileID: 2800000, guid: 2c425b42dc8e413fb589f40767318c26, type: 3}
+    - target: {fileID: 4859395673859321370, guid: 5ae5fa340ec63cc498710ac69fb338b8, type: 3}
+      propertyPath: m_Material
+      value:
+      objectReference: {fileID: 2100000, guid: dc12530d48de4fe69aa2007a22dc4710, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
