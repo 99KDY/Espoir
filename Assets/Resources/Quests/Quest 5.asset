@@ -46,7 +46,7 @@ MonoBehaviour:
   _reportNpcId: zagan
   _prerequisite: {fileID: 11400000, guid: e2ade4b9366f36446b5db41f9b9ef040, type: 2}
   _requiredBosses: 0
-  _bossClearReward: 0
+  _bossClearReward: 8
   _acceptSubtitles:
   - delay: 1
     speaker: "\uD504\uB77C\uB3C4\uB098"

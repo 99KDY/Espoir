@@ -46,7 +46,7 @@ MonoBehaviour:
   _reportNpcId: bune
   _prerequisite: {fileID: 11400000, guid: 92412fe57099c6c40b7056be0338e5f0, type: 2}
   _requiredBosses: 0
-  _bossClearReward: 0
+  _bossClearReward: 2
   _acceptSubtitles:
   - delay: 1
     speaker: "\uB808\uBE44\uC544"
