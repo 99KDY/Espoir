@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -102,6 +102,14 @@ public class CQuestObjective
     }
 }
 
+[Serializable]
+public struct SQuestSubtitle
+{
+    [Min(0f), InspectorName("대기 시간 (초)")] public float delay;
+    [InspectorName("캐릭터 이름")] public string speaker;
+    [TextArea, InspectorName("대사")] public string text;
+}
+
 [CreateAssetMenu(fileName = "Quest", menuName = "Espoir/Quest/Quest")]
 public class CQuestSO : ScriptableObject
 {
@@ -123,6 +131,13 @@ public class CQuestSO : ScriptableObject
     [Header("전부 클리어시 보스 진척도 보상")]
     [SerializeField, Tooltip("퀘스트 보고 완료 시 켤 보스 클리어 플래그")] private EBossClear _bossClearReward = EBossClear.None;
 
+
+    public const int MAX_SUBTITLE_LINES = 10;
+    [SerializeField, InspectorName("수락 후 자막")] private SQuestSubtitle[] _acceptSubtitles = Array.Empty<SQuestSubtitle>();
+    [SerializeField, InspectorName("보고 완료 후 자막")] private SQuestSubtitle[] _reportSubtitles = Array.Empty<SQuestSubtitle>();
+
+    public IReadOnlyList<SQuestSubtitle> AcceptSubtitles => _acceptSubtitles;
+    public IReadOnlyList<SQuestSubtitle> ReportSubtitles => _reportSubtitles;
 
     public string QuestId => _questId;
     public string Title => _title;
@@ -175,6 +190,8 @@ public class CQuestSO : ScriptableObject
 
     private void OnValidate()
     {
+        if (_acceptSubtitles.Length > MAX_SUBTITLE_LINES) Array.Resize(ref _acceptSubtitles, MAX_SUBTITLE_LINES);
+        if (_reportSubtitles.Length > MAX_SUBTITLE_LINES) Array.Resize(ref _reportSubtitles, MAX_SUBTITLE_LINES);
         HashSet<string> used = new HashSet<string>();
 
         foreach (CQuestObjective objective in _objectives)

@@ -1,0 +1,108 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2a9cfc51bb93f24eab9de60c80fcaf6, type: 3}
+  m_Name: Talk 14
+  m_EditorClassIdentifier: 
+  _startNode: offer
+  _summonedStartNode: 
+  _nodes:
+  - id: offer
+    lines:
+    - "\uC624\uB9CC\uC758 \uC601\uC5ED..\uC774\uACF3 \uB610\uD55C \uC624\uB9CC\uC5D0
+      \uAC00\uB4DD \uCC28 \uC788\uB294 \uACF3\uC774\uB098 \uB2E4\uB984\uC5C6\uC9C0."
+    - "\uBCF8\uB798 \uC774\uACF3\uC740 \uC545\uB9C8\uAD70\uC8FC\uB4E4\uC774 \uB300\uB959\uC744
+      \uC815\uBCF5\uD558\uAE30 \uC804, \uC81C\uAD6D\uC758 \uC131\uC774 \uC788\uB358
+      \uACF3\uC774\uC600\uB2E4\uB124."
+    - "\uD5C8\uB098 \uC545\uB9C8\uAD70\uC8FC\uB4E4 \uC911 \uAC00\uC7A5 \uC318 \uC624\uB9CC\uC758
+      \uC545\uB9C8 \uBCA8\uB9AC\uC54C\uC774 \uC218\uB3C4\uB97C \uC804\uBD80 \uC5C6\uC560\uBC84\uB9AC\uACE0
+      \uC774\uACF3\uC5D0 \uAC00\uC7A5 \uB192\uC740 \uD0D1\uC744 \uC9C0\uC5C8\uC9C0."
+    - "\uADF8\uB9AC\uACE0 \uADF8 \uB204\uAD6C\uB3C4 \uAC10\uD788 \uC774\uACF3\uC5D0
+      \uC0B4\uC218 \uC5C6\uAC8C \uD558\uC600\uC9C0."
+    - "\uADF8\uB807\uAC8C \uC5B4\uB514\uC5D0\uB3C4 \uAC00\uC9C0 \uBABB\uD55C \uC774\uB4E4\uC740
+      \uC774\uACF3\uC5D0\uC11C \uC0B4\uD574\uB418\uC5B4 \uC6D0\uD63C\uC774 \uB418\uC5C8\uB2E4\uB124."
+    - "\uB808\uBE44\uC544. \uBD80\uD0C1 \uD558\uB098\uB9CC \uD568\uC138."
+    - "\uBD80\uB514 \uC774\uACF3\uC5D0 \uC788\uB294 \uC6D0\uD63C\uB4E4\uC744 \uD480\uC5B4\uC8FC\uC5C8\uC74C
+      \uD558\uB124."
+    ask: "\uADF8\uB4E4\uC744 \uD574\uBC29\uC2DC\uCF1C \uC8FC\uACA0\uB098?"
+    choices:
+    - text: "\uC218\uB77D\uD558\uAE30"
+      to: accepted
+      questAction: 1
+    - text: "\uB098\uC911\uC5D0"
+      to: bye
+      questAction: 0
+    next: 
+    end: 0
+    dest: 
+  - id: report
+    lines: []
+    ask: "\uADF8\uB4E4\uC744 \uD480\uC5B4 \uC8FC\uC5C8\uB098?"
+    choices:
+    - text: "\uBCF4\uACE0\uD558\uAE30"
+      to: done
+      questAction: 2
+    - text: "\uB098\uC911\uC5D0"
+      to: bye
+      questAction: 0
+    next: 
+    end: 0
+    dest: 
+  - id: accepted
+    lines:
+    - "\uBD80\uD0C1\uB4DC\uB824\uC694."
+    ask: 
+    choices: []
+    next: 
+    end: 1
+    dest: 
+  - id: progress
+    lines:
+    - "\uBD80\uB514 \uADF8\uB4E4\uC774 \uACE0\uD1B5\uC18D\uC5D0 \uBAB8\uBD80\uB9BC\uCE58\uACE0
+      \uC788\uC9C0 \uC54A\uAE30\uB97C.."
+    ask: 
+    choices: []
+    next: 
+    end: 1
+    dest: 
+  - id: done
+    lines:
+    - "\uACE0\uB9D9\uB124.. \uC790\uB124 \uB355\uBD84\uC5D0 \uC6D0\uD1B5\uD55C \uC774\uB4E4\uC758
+      \uB9C8\uC74C\uC774 \uC870\uAE08\uC774\uB098\uB9C8 \uD480\uB838\uC744\uAC70\uC57C."
+    - "\uB808\uBE44\uC544. \uC790\uB124 \uB610\uD55C \uC774\uC804, \uC774 \uB300\uB959\uC744
+      \uC815\uBCF5\uD55C \uAD70\uC8FC\uC600\uC9C0\uB9CC.."
+    - "\uC790\uB124\uC758 \uD589\uBCF4\uAC00 \uBCF5\uC218\uB77C \uD55C\uB4E4.. \uADF8\uB300\uC758
+      \uD589\uB3D9\uC5D0 \uC870\uAE08\uC774\uB098\uB9C8 \uC0AC\uB78C\uC744 \uB3D5\uACA0\uB2E4\uB294
+      \uB9C8\uC74C\uC744 \uD488\uC5C8\uB2E4\uBA74.."
+    - "\uB0B4 \uADF8\uB300\uC758 \uB4E0\uB4E0\uD55C \uC548\uB0B4\uC778\uC774 \uB418\uACA0\uB124."
+    - "\uC544. \uADF8\uB9AC\uACE0 \uB808\uBE44\uC544 \uC790\uB124\uB97C \uB9CC\uB098\uACE0
+      \uC2F6\uC5B4 \uD558\uB294 \uAD70\uC8FC\uAC00 \uC788\uB124."
+    - "\uBD84\uB178\uC758 \uAD70\uC8FC.. \uC548\uB4DC\uB77C\uC2A4\uC77C\uC138. \uD55C\uBC88
+      \uB9CC\uB098 \uBCF4\uAC8C\uB098."
+    ask: 
+    choices: []
+    next: 
+    end: 1
+    dest: 
+  - id: bye
+    lines:
+    - "\uADF8\uB7F0\uAC00.. \uC54C\uACA0\uB124. \uAE30\uB2E4\uB9AC\uACE0 \uC788\uACD8\uB124."
+    ask: 
+    choices: []
+    next: 
+    end: 1
+    dest: 
+  _questLink:
+    quest: {fileID: 11400000, guid: 7812acd35d5cb53498275330faa94823, type: 2}
+    offerNode: offer
+    progressNode: progress
+    reportNode: report
+    doneNode: done
