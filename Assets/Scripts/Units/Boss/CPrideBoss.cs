@@ -289,8 +289,8 @@ public class CPrideBoss : CEnemy, IBoss
         float distanceSquared = toPlayer.sqrMagnitude;
 
 
-        // 2번: 4m 이내에서 50%.
-        if (distanceSquared > 0.0001f && distanceSquared <= 4f * 4f && Random.value < 0.25f)
+        // 2번: 4m 이내에서 1/3.
+        if (distanceSquared > 0.0001f && distanceSquared <= 4f * 4f && Random.Range(0, 3) == 0)
         {
             Vector3 forward = toPlayer.normalized;
             Vector3 backstepPoint = _rb.position - forward * 5f;
@@ -599,18 +599,17 @@ public class CPrideBoss : CEnemy, IBoss
 
                     if (overlaps) continue;
 
-                    bool playSound = points.Count == 0;
                     points.Add(point);
                     slams.Add(SlamTask(point, readyTime, fallingTime, radius,
                         token, damage, 1.5f, TryConsumeHit,
-                        playSound, playLaunchAnimation: false));
+                        false, playLaunchAnimation: false));
                 }
 
                 await UniTask.Delay(TimeSpan.FromSeconds(readyTime * 0.33));
 
                 if (wave + 1 < waveCount && CanContinueAttack)
                 {
-                    await UniTask.Delay(slams.Count == 0 ? 1650 : 150,
+                    await UniTask.Delay(150,
                         delayTiming: PlayerLoopTiming.LastUpdate, cancellationToken: token);
                 }
             }
@@ -818,13 +817,7 @@ public class CPrideBoss : CEnemy, IBoss
 
     private async UniTask RunRecoveryPattern(CancellationToken token)
     {
-        if (_animator != null && _animator.isActiveAndEnabled)
-        {
-            _animator.ResetTrigger(SwordSummonTrigger);
-            _animator.ResetTrigger(SwordLaunchTrigger);
-            _animator.Play(IdleState, 0, 0f);
-            _animator.SetTrigger(HealStartTrigger);
-        }
+        PlayGroggyStartAnimation();
 
         // 손을 드는 동작을 보여준 뒤 회복과 무력화 판정을 시작
         await UniTask.Delay(1000, delayTiming: PlayerLoopTiming.LastUpdate,
@@ -1269,7 +1262,7 @@ public class CPrideBoss : CEnemy, IBoss
                     return;
                 }
 
-                float additionalTime = i % 2 == 1 ? 1.5f : 1.5f;
+                float additionalTime = 1.5f;
 
                 float readyTime = Mathf.Max(fallingTime, _realAttackDelay * 0.75f * additionalTime);
                 Vector3 center = _player.transform.position;
@@ -2014,14 +2007,11 @@ public class CPrideBoss : CEnemy, IBoss
 
                     if (crossingDistance <= length && sideDistance <= width * 0.5f)
                     {
-                        if (crossingDistance <= length && sideDistance <= width * 0.5f)
-                        {
-                            hit = true;
+                        hit = true;
 
-                            if (tryConsumeHit == null || tryConsumeHit())
-                            {
-                                _player.OnHit(this, damage);
-                            }
+                        if (tryConsumeHit == null || tryConsumeHit())
+                        {
+                            _player.OnHit(this, damage);
                         }
                     }
                 }
@@ -2124,6 +2114,8 @@ public class CPrideBoss : CEnemy, IBoss
         }
 
         _activeSlamImpacts.Clear();
+
+
         CancellationTokenSource source = _cts;
         _cts = null;
 
