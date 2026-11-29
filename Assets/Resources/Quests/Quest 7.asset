@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 913ab69f5b090f942955f8928c810a03, type: 3}
+  m_Name: Quest 7
+  m_EditorClassIdentifier: 
+  _questId: 7812acd35d5cb53498275330faa94823
+  _assetGuid: 7812acd35d5cb53498275330faa94823
+  _title: "\uC624\uB9CC\uD55C \uCC9C\uACF5\uC758 \uD0D1"
+  _objectives:
+  - id: ad54670bfc0c
+    kind: 0
+    text: "\uB9DD\uB839 10\uB9C8\uB9AC \uCC98\uCE58"
+    hint: "\uB9DD\uB839\uC744 10\uB9C8\uB9AC \uCC98\uCE58\uD558\uC2ED\uC2DC\uC624."
+    count: 10
+    enemy: {fileID: 5252298665996028763, guid: c23bd68a996ab444380857cd55010011, type: 3}
+    boss: 0
+    skills: []
+    requireLink: 0
+    requireFinisher: 0
+    status: {fileID: 0}
+    statusOwner: 0
+    stack: 0
+    item: {fileID: 0}
+    countEarlierUse: 0
+    npcId: 
+    requireFullStack: 0
+    useDestination: 0
+    destinationScene: 0
+    destinationName: 
+    destinationPoint: {x: 0, y: 0, z: 0}
+    destinationNpcId: 
+    arriveRadius: 0
+    supplyItem: {fileID: 0}
+    supplyCount: 0
+    replacementItem: {fileID: 0}
+  _reportText: "\uBC14\uB974\uAC00\uC2A4\uC5D0\uAC8C \uBCF4\uACE0\uD558\uAE30"
+  _reportNpcId: vargas
+  _prerequisite: {fileID: 11400000, guid: aa5d0119087cc9749be5ad9ef6d112fa, type: 2}
+  _requiredBosses: 0
+  _bossClearReward: 0
+  _acceptSubtitles:
+  - delay: 1
+    speaker: "\uD504\uB77C\uB3C4\uB098"
+    text: "\uD5E4\uD5E4."
+  - delay: 0
+    speaker: "\uB808\uBE44\uC544"
+    text: "\uAE30\uBD84\uC774 \uC88B\uC544 \uBCF4\uC774\uB294\uAD70?"
+  - delay: 0
+    speaker: "\uD504\uB77C\uB3C4\uB098"
+    text: "\uADF8\uC57C \uB808\uBE44\uC544\uB2D8\uC774 \uC774\uB807\uAC8C \uC27D\uAC8C
+      \uC2B9\uB099\uD574 \uC8FC\uB2C8\uAE4C\uC694."
+  - delay: 0
+    speaker: "\uB808\uBE44\uC544"
+    text: "..\uBB50 \uB124\uAC00 \uB9D0\uD55C \uAC83\uB3C4 \uD0C0\uB2F9\uD558\uB2E4
+      \uB290\uAF07\uC744 \uBFD0\uC774\uB2E4."
+  - delay: 0
+    speaker: "\uD504\uB77C\uB3C4\uB098"
+    text: "..\uD0C0\uB2F9\uD558\uB2E4\uB77C."
+  _reportSubtitles: []

@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 913ab69f5b090f942955f8928c810a03, type: 3}
+  m_Name: Quest 4
+  m_EditorClassIdentifier: 
+  _questId: e2ade4b9366f36446b5db41f9b9ef040
+  _assetGuid: e2ade4b9366f36446b5db41f9b9ef040
+  _title: "\uCD94\uC885\uC790 \uCC98\uCE58"
+  _objectives:
+  - id: 115b2c6badc4
+    kind: 0
+    text: "\uCD94\uC885\uC790 10\uB9C8\uB9AC \uCC98\uCE58"
+    hint: "\uCD94\uC885\uC790\uB97C 10\uB9C8\uB9AC \uCC98\uCE58\uD558\uC2ED\uC2DC\uC624."
+    count: 10
+    enemy: {fileID: 3304380839849800037, guid: 0be8f4152a0e6b74bac44b53fe58fb83, type: 3}
+    boss: 0
+    skills: []
+    requireLink: 0
+    requireFinisher: 0
+    status: {fileID: 0}
+    statusOwner: 0
+    stack: 0
+    item: {fileID: 0}
+    countEarlierUse: 0
+    npcId: 
+    requireFullStack: 0
+    useDestination: 0
+    destinationScene: 0
+    destinationName: 
+    destinationPoint: {x: 0, y: 0, z: 0}
+    destinationNpcId: 
+    arriveRadius: 0
+    supplyItem: {fileID: 0}
+    supplyCount: 0
+    replacementItem: {fileID: 0}
+  _reportText: "\uC758\uB8B0\uC778\uC5D0\uAC8C \uBCF4\uACE0\uD558\uAE30"
+  _reportNpcId: zagan
+  _prerequisite: {fileID: 11400000, guid: 20c32412dccafae47aa84fd0257258e4, type: 2}
+  _requiredBosses: 0
+  _bossClearReward: 0
+  _acceptSubtitles:
+  - delay: 1
+    speaker: "\uD504\uB77C\uB3C4\uB098"
+    text: "\uC800 \uC0AC\uB78C\uB3C4 \uC545\uB9C8\uAD70\uC8FC\uC778\uAC00\uC694?"
+  - delay: 0
+    speaker: "\uB808\uBE44\uC544"
+    text: "\uADF8\uB798. \uC545\uB9C8\uAD70\uC8FC\uB2E4. \uD3ED\uC2DD\uC758 \uC545\uB9C8\uAD70\uC8FC
+      \uC790\uAC04."
+  - delay: 0
+    speaker: "\uB808\uBE44\uC544"
+    text: "\uADF8\uB294 \uADF8 \uBB34\uC5C7\uC774\uB4E0 \uC9D1\uC5B4\uC0BC\uD0A4\uB294
+      \uC545\uB9C8\uAD70\uC8FC\uC9C0."
+  - delay: 0
+    speaker: "\uD504\uB77C\uB3C4\uB098"
+    text: "\uADF8\uB7F0 \uC545\uB9C8\uAC00 \uC774 \uC601\uC5ED\uC744 \uCC28\uC9C0\uD574\uC11C
+      \uC5B4\uCA4C\uB824\uB294 \uAC78\uAE4C\uC694."
+  - delay: 0
+    speaker: "\uB808\uBE44\uC544"
+    text: "..\uC800 \uC790\uAC00 \uC88B\uC544\uD558\uB294 \uAC74.. \uC544\uB2C8,
+      \uC544\uB2C8\uB2E4."
+  - delay: 0
+    speaker: "\uD504\uB77C\uB3C4\uB098"
+    text: "\uB124? \uBB54\uB370\uC694? \uB808\uBE44\uC544\uB2D8!"
+  - delay: 0
+    speaker: "\uB808\uBE44\uC544"
+    text: "\uC560\uB294 \uBAB0\uB77C\uB3C4 \uB41C\uB2E4."
+  - delay: 0
+    speaker: "\uD504\uB77C\uB3C4\uB098"
+    text: "\uCE58..."
+  _reportSubtitles: []

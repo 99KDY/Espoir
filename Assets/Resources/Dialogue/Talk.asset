@@ -73,6 +73,8 @@ MonoBehaviour:
   - id: done
     lines:
     - "\uACE0\uB9D9\uB124."
+    - "\uC544. \uB9C8\uCE68 \uC800\uAE30\uC5D0 \uC788\uAD70."
+    - "\uC800 \uC790\uC5D0\uAC8C \uAC00\uC11C \uD55C\uBC88 \uB9D0\uD574\uBCF4\uAC8C\uB098."
     ask: 
     choices: []
     next: 

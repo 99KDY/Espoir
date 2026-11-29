@@ -46,4 +46,19 @@ MonoBehaviour:
   _reportNpcId: bune
   _prerequisite: {fileID: 11400000, guid: 5c6b38018147ab046b0dd5603ed38e40, type: 2}
   _requiredBosses: 0
-  _bossClearReward: 0
+  _bossClearReward: 4
+  _acceptSubtitles:
+  - delay: 1
+    speaker: "\uB808\uBE44\uC544"
+    text: "\uBCA8\uD398\uACE0\uB974.. \uAE30\uB2E4\uB824\uB77C. \uBC18\uB4DC\uC2DC
+      \uC8FD\uC5EC\uC8FC\uB9C8."
+  - delay: 0
+    speaker: "\uD504\uB77C\uB3C4\uB098"
+    text: .....
+  - delay: 0
+    speaker: "\uD504\uB77C\uB3C4\uB098"
+    text: "\uBD80\uB514 \uB2E4\uCE58\uC9C0 \uB9C8\uC138\uC694. \uB808\uBE44\uC544\uB2D8."
+  - delay: 0
+    speaker: "\uB808\uBE44\uC544"
+    text: "..\uADF8\uB798. \uACE0\uB9D9\uB2E4."
+  _reportSubtitles: []

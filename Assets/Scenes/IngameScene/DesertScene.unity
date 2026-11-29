@@ -308,8 +308,12 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1315336375}
     - target: {fileID: 3919253942390425404, guid: 30019f52f04be454e9ab1e9fbb2ff4b7, type: 3}
+      propertyPath: _overrideTopicOpening
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3919253942390425404, guid: 30019f52f04be454e9ab1e9fbb2ff4b7, type: 3}
       propertyPath: _questTalks.Array.size
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 3919253942390425404, guid: 30019f52f04be454e9ab1e9fbb2ff4b7, type: 3}
       propertyPath: _questTalks.Array.data[0]
@@ -318,7 +322,7 @@ PrefabInstance:
     - target: {fileID: 3919253942390425404, guid: 30019f52f04be454e9ab1e9fbb2ff4b7, type: 3}
       propertyPath: _questTalks.Array.data[1]
       value: 
-      objectReference: {fileID: 11400000, guid: ee05ebcada033db49805248260e98288, type: 2}
+      objectReference: {fileID: 11400000, guid: 76bd2903d220d7847be80432bad01e22, type: 2}
     - target: {fileID: 3919253942390425404, guid: 30019f52f04be454e9ab1e9fbb2ff4b7, type: 3}
       propertyPath: _questTalks.Array.data[2]
       value: 
@@ -5390,8 +5394,9 @@ MonoBehaviour:
   _summonHideTime: 0.4
   _travelDelay: 0.75
   _travelFadeOutDelay: 0.5
-  _topicPrompt: "\uBB34\uC2A8 \uC774\uC57C\uAE30\uB97C \uD560\uAE4C?"
-  _normalTopic: "\uC77C\uBC18 \uB300\uD654"
+  _topicOpening: 1
+  _topicPrompt: 
+  _normalTopic: "\uAE30\uB2A5 \uC774\uC6A9\uD558\uAE30"
   _talkAction:
     m_Name: Talk
     m_Type: 1
@@ -5942,6 +5947,8 @@ MonoBehaviour:
   _npcId: statue
   _displayName: "\uB098\uD0DC\uC758 \uC870\uAC01\uC0C1"
   _title: "\uBCA8\uD398\uACE0\uB974\uC758 \uBD09\uC778"
+  _overrideTopicOpening: 0
+  _topicOpening: 0
   _dialogueBgm: 7
   _talkRadius: 4.8
   _isLarge: 1
@@ -7383,7 +7390,15 @@ PrefabInstance:
     - target: {fileID: 3911677135374801832, guid: 0e2d050cca53a1d41a3b33f0e685f626, type: 3}
       propertyPath: _travelGuide
       value: 
-      objectReference: {fileID: 11400000, guid: 0d6656288c314704097c2aac30aa72eb, type: 2}
+      objectReference: {fileID: 11400000, guid: 261ffa4f3eb0576468bd19b93958e5bc, type: 2}
+    - target: {fileID: 3911677135374801832, guid: 0e2d050cca53a1d41a3b33f0e685f626, type: 3}
+      propertyPath: _topicOpening
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3911677135374801832, guid: 0e2d050cca53a1d41a3b33f0e685f626, type: 3}
+      propertyPath: _overrideTopicOpening
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3911677135374801832, guid: 0e2d050cca53a1d41a3b33f0e685f626, type: 3}
       propertyPath: _questTalks.Array.size
       value: 3

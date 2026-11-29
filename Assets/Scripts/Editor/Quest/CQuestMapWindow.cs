@@ -22,6 +22,8 @@ public class CQuestMapWindow : EditorWindow
     private readonly List<CPlacement> _placements = new List<CPlacement>();
     private readonly List<string> _maps = new List<string>();
     private readonly List<CQuestSO> _quests = new List<CQuestSO>();
+    private readonly List<CTalkPresenter> _presenters = new List<CTalkPresenter>();
+    private bool _showTopicMenu;
     private int _map;
     private int _person;
     private string _character = "";
@@ -83,6 +85,7 @@ public class CQuestMapWindow : EditorWindow
         List<CPlacement> oldRows = FilterRows(oldMap);
         string key = _person > 0 && _person <= oldRows.Count ? oldRows[_person - 1].key : null;
         _maps.Clear();
+        _presenters.Clear();
         _placements.Clear();
         _quests.Clear();
         foreach (string guid in AssetDatabase.FindAssets("t:CQuestSO", new[] { CQuestEditorUtility.QUEST_FOLDER }))
@@ -108,6 +111,7 @@ public class CQuestMapWindow : EditorWindow
             {
                 foreach (GameObject root in scene.GetRootGameObjects())
                 {
+                    if (!preview) _presenters.AddRange(root.GetComponentsInChildren<CTalkPresenter>(true));
                     foreach (CTalkNpc npc in root.GetComponentsInChildren<CTalkNpc>(true))
                     {
                         CPlacement row = new CPlacement();
@@ -313,8 +317,73 @@ public class CQuestMapWindow : EditorWindow
             EditorGUILayout.PropertyField(data.FindProperty("_bossClearReward"), new GUIContent("완료 시 처치로 기록할 보스"));
         }
         data.ApplyModifiedProperties();
+        DrawSubtitles(data.FindProperty("_acceptSubtitles"), "수락 후 자막");
+        DrawSubtitles(data.FindProperty("_reportSubtitles"), "보고 완료 후 자막");
+        data.ApplyModifiedProperties();
         foreach (string problem in CQuestEditorUtility.GetProblems(quest))
             EditorGUILayout.HelpBox(problem, MessageType.Warning);
+    }
+
+    private static void DrawSubtitles(SerializedProperty lines, string title)
+    {
+        int count = lines.arraySize;
+        lines.isExpanded = EditorGUILayout.Foldout(lines.isExpanded, $"{title} ({count}줄)", true);
+        if (!lines.isExpanded) return;
+
+        EditorGUILayout.HelpBox("첫 줄은 대화창이 닫히고, 다음 줄은 앞 자막이 사라지고 나서 기다립니다.", MessageType.Info);
+        for (int i = 0; i < count; i++)
+        {
+            SerializedProperty line = lines.GetArrayElementAtIndex(i);
+            EditorGUILayout.BeginVertical(EditorStyles.helpBox);
+            EditorGUILayout.BeginHorizontal();
+            SerializedProperty speaker = line.FindPropertyRelative("speaker");
+            SerializedProperty text = line.FindPropertyRelative("text");
+            SerializedProperty delay = line.FindPropertyRelative("delay");
+            string preview = string.IsNullOrWhiteSpace(text.stringValue)
+                ? "대사 없음 · 재생 생략" : text.stringValue.Replace('\n', ' ').Trim();
+            string heading = $"{i + 1}. {speaker.stringValue}　{preview}　({delay.floatValue:0.##}초)";
+            line.isExpanded = EditorGUILayout.Foldout(line.isExpanded, new GUIContent(heading, preview), true);
+            int target = i;
+            using (new EditorGUI.DisabledScope(i == 0))
+                if (GUILayout.Button("위로", GUILayout.Width(44))) target--;
+            using (new EditorGUI.DisabledScope(i == count - 1))
+                if (GUILayout.Button("아래로", GUILayout.Width(52))) target++;
+            bool remove = GUILayout.Button("삭제", GUILayout.Width(44));
+            EditorGUILayout.EndHorizontal();
+            if (line.isExpanded)
+            {
+                string waitLabel = i == 0 ? "대화 종료 후 (초)" : "앞 자막 종료 후 (초)";
+                EditorGUILayout.PropertyField(delay, new GUIContent(waitLabel));
+                EditorGUILayout.PropertyField(speaker, new GUIContent("캐릭터 이름"));
+                EditorGUILayout.PropertyField(text, new GUIContent("대사"));
+            }
+            EditorGUILayout.EndVertical();
+            if (!remove && target == i) continue;
+            GUI.FocusControl(null);
+            if (remove) lines.DeleteArrayElementAtIndex(i);
+            else
+            {
+                bool expanded = line.isExpanded;
+                lines.MoveArrayElement(i, target);
+                lines.GetArrayElementAtIndex(target).isExpanded = expanded;
+            }
+            return;
+        }
+
+        using (new EditorGUI.DisabledScope(count >= CQuestSO.MAX_SUBTITLE_LINES))
+        {
+            if (!GUILayout.Button($"+ 자막 추가 ({count}/{CQuestSO.MAX_SUBTITLE_LINES})")) return;
+            lines.arraySize++;
+            SerializedProperty line = lines.GetArrayElementAtIndex(count);
+            line.FindPropertyRelative("delay").floatValue = 0f;
+            if (count > 0)
+            {
+                SerializedProperty previous = lines.GetArrayElementAtIndex(count - 1);
+                line.FindPropertyRelative("speaker").stringValue = previous.FindPropertyRelative("speaker").stringValue;
+            }
+            line.isExpanded = true;
+            line.FindPropertyRelative("text").stringValue = string.Empty;
+        }
     }
 
     private static void SetTarget(CQuestSO quest, string path, string id, bool waypoint)
@@ -370,6 +439,28 @@ public class CQuestMapWindow : EditorWindow
         }
     }
 
+    private void DrawTopicMenu(Scene scene)
+    {
+        _showTopicMenu = EditorGUILayout.Foldout(_showTopicMenu, "이 맵의 공통 대화 문구", true);
+        if (!_showTopicMenu) return;
+
+        bool found = false;
+        foreach (CTalkPresenter presenter in _presenters)
+        {
+            if (presenter == null || presenter.gameObject.scene != scene) continue;
+            found = true;
+            EditorGUILayout.LabelField("함께 쓰는 대화 시스템", presenter.name);
+            SerializedObject data = new SerializedObject(presenter);
+            SerializedProperty opening = data.FindProperty("_topicOpening");
+            if (opening != null) EditorGUILayout.PropertyField(opening, new GUIContent("대화 시작 방식"));
+            if (opening == null || opening.enumValueIndex == 0)
+                EditorGUILayout.PropertyField(data.FindProperty("_topicPrompt"), new GUIContent("의뢰와 일반 대화를 고를 때"));
+            EditorGUILayout.PropertyField(data.FindProperty("_normalTopic"), new GUIContent("일반 대화 버튼 이름"));
+            data.ApplyModifiedProperties();
+        }
+        if (!found) EditorGUILayout.HelpBox("이 씬에서 대화 시스템을 찾지 못했습니다. 추가했다면 목록을 새로고침하세요.", MessageType.Info);
+    }
+
     private void DrawNpc(CTalkNpc npc)
     {
         SerializedObject data = new SerializedObject(npc);
@@ -383,6 +474,19 @@ public class CQuestMapWindow : EditorWindow
         EditorGUILayout.PropertyField(data.FindProperty("_displayName"), new GUIContent("표시 이름"));
         EditorGUILayout.PropertyField(data.FindProperty("_title"), new GUIContent("타이틀 (선택)"));
         EditorGUILayout.LabelField("퀘스트에서 쓰는 NPC ID", npc.NpcId);
+        EditorGUILayout.Space();
+        SerializedProperty useNpcOpening = data.FindProperty("_overrideTopicOpening");
+        SerializedProperty npcOpening = data.FindProperty("_topicOpening");
+        int current = useNpcOpening.boolValue ? npcOpening.enumValueIndex + 1 : 0;
+        List<string> openings = new List<string> { "맵 설정 따르기" };
+        openings.AddRange(npcOpening.enumDisplayNames);
+        int choice = EditorGUILayout.Popup("이 NPC의 대화 시작 방식", current, openings.ToArray());
+        if (choice != current)
+        {
+            useNpcOpening.boolValue = choice > 0;
+            if (choice > 0) npcOpening.enumValueIndex = choice - 1;
+        }
+        DrawTopicMenu(npc.gameObject.scene);
         EditorGUILayout.Space();
         GUILayout.Label("일반 대화 · " + npc.DisplayName, EditorStyles.boldLabel);
         if (npc.NpcId == "bune" || npc.ShopUI != null)

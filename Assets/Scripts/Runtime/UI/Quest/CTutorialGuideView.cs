@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
@@ -110,6 +110,8 @@ public class CTutorialGuideView : MonoBehaviour
     /// </summary>
     public bool IsSubtitleOn => _subtitle != null;
 
+    public bool IsSubtitleVisible => IsSubtitleOn || _subtitleAlpha > 0f;
+
     private void Awake()
     {
         _stepTemplate.SetActive(false);
@@ -157,7 +159,8 @@ public class CTutorialGuideView : MonoBehaviour
     {
         _subtitle = text ?? string.Empty;
         _subtitleTime = 0f;
-        _subtitleDuration = Mathf.Max(2.6f, 1.2f + _subtitle.Length * 0.075f);
+        float secondsPerCharacter = Mathf.Max(0.075f, 1f / Mathf.Max(1f, _typingSpeed));
+        _subtitleDuration = Mathf.Max(2.6f, 1.2f + _subtitle.Length * secondsPerCharacter);
         _subtitleShown = -1;
         if (_subtitleName.text != speaker) _subtitleName.text = speaker;
     }

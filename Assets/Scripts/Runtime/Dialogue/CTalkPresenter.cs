@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
@@ -41,6 +41,14 @@ public class CTalkPresenter : MonoBehaviour
     [SerializeField, Min(0f)] private float _travelDelay = 0.75f;
     [SerializeField, Min(0f)] private float _travelFadeOutDelay = 0.5f;
 
+    public enum ETopicOpening
+    {
+        [InspectorName("질문 후 선택")] Question,
+        [InspectorName("선택지만 표시")] ChoicesOnly,
+        [InspectorName("NPC 인사 후 선택")] Greeting
+    }
+
+    [SerializeField] private ETopicOpening _topicOpening;
     [SerializeField] private string _topicPrompt = "무슨 이야기를 할까?";
     [SerializeField] private string _normalTopic = "일반 대화";
 
@@ -65,6 +73,7 @@ public class CTalkPresenter : MonoBehaviour
     private bool _isBusy;
     private CTalkNode _node;
     private CTalkScriptSO _questTopic;
+    private ETopicOpening _activeTopicOpening;
     private readonly List<CTalkChoice> _CHOICES = new List<CTalkChoice>();
     private int _lineIndex;
     private string _text = string.Empty;
@@ -82,6 +91,10 @@ public class CTalkPresenter : MonoBehaviour
     private bool _isInRange;
 
     private CShopUI _targetShop;
+    private readonly Queue<SQuestSubtitle> _SUBTITLES = new Queue<SQuestSubtitle>();
+    private CTutorialGuideView _questGuide;
+    private CTutorialGuideView _tutorialGuide;
+    private float _subtitleWait;
 
     /// <summary>
     /// 지금 이름표 · 말 걸기 · 대화 대상인 NPC.
@@ -106,6 +119,7 @@ public class CTalkPresenter : MonoBehaviour
 
     private void OnEnable()
     {
+        CQuestManager.SubtitlesRequested += QueueSubtitles;
         _talkAction.Enable();
         _advanceAction.Enable();
         _closeAction.Enable();
@@ -120,6 +134,9 @@ public class CTalkPresenter : MonoBehaviour
 
     private void OnDisable()
     {
+        CQuestManager.SubtitlesRequested -= QueueSubtitles;
+        _SUBTITLES.Clear();
+        if (_questGuide != null) Destroy(_questGuide.gameObject);
         Close();
         _hudAlpha.Snap(1f);
 
@@ -173,6 +190,7 @@ public class CTalkPresenter : MonoBehaviour
         UpdateCurrentNpc();
         UpdateTravel(now);
         UpdateInput();
+        UpdateSubtitles();
 
         if (_isOpen && _isTyping)
         {
@@ -325,15 +343,20 @@ public class CTalkPresenter : MonoBehaviour
         }
         else
         {
+            CTalkNode greeting = _current.FindNode(first, _mapKey);
+            _activeTopicOpening = npc.GetTopicOpening(_topicOpening);
+            bool useGreeting = _activeTopicOpening == ETopicOpening.Greeting;
             ShowNode(new CTalkNode
             {
-                ask = _topicPrompt,
+                lines = useGreeting ? greeting.lines : null,
+                ask = useGreeting ? greeting.ask : (_activeTopicOpening == ETopicOpening.Question ? _topicPrompt : ""),
                 choices = new[]
                 {
                     new CTalkChoice { text = _questTopic.QuestLink.quest.Title },
                     new CTalkChoice { text = _normalTopic, to = first },
                 },
             });
+            if (_activeTopicOpening == ETopicOpening.ChoicesOnly) Advance();
         }
         return true;
     }
@@ -459,6 +482,23 @@ public class CTalkPresenter : MonoBehaviour
                 else Enter(_current.SelectQuestTalk(topic));
                 return;
             }
+            if (_activeTopicOpening == ETopicOpening.Greeting)
+            {
+                CTalkNode greeting = _current.FindNode(choice.to, _mapKey);
+                if (greeting == null) { Close(); return; }
+                _node = greeting;
+                _lineIndex = greeting.LineCount - 1;
+                CollectChoices(greeting);
+                _isPicking = _CHOICES.Count > 0;
+                if (_isPicking)
+                {
+                    // 같은 줄에서 주제 선택지를 원래 인사의 선택지로 교체한다.
+                    _dialog.SetProgress(_text.Length, false, false, _CHOICES, Time.unscaledTime);
+                    PaintProgress(Time.unscaledTime);
+                }
+                else Advance();
+                return;
+            }
         }
         _current.ConfirmChoice(choice);
         Enter(choice.to);
@@ -478,7 +518,7 @@ public class CTalkPresenter : MonoBehaviour
         ShowNode(node);
     }
 
-    private void ShowNode(CTalkNode node)
+    private void CollectChoices(CTalkNode node)
     {
         _CHOICES.Clear();
         if (node.HasChoices)
@@ -496,7 +536,55 @@ public class CTalkPresenter : MonoBehaviour
                 _CHOICES.Add(choice);
             }
         }
+    }
 
+    private void QueueSubtitles(IReadOnlyList<SQuestSubtitle> lines)
+    {
+        for (int i = 0; i < lines.Count && i < CQuestSO.MAX_SUBTITLE_LINES; i++)
+        {
+            SQuestSubtitle line = lines[i];
+            if (string.IsNullOrWhiteSpace(line.text)) continue;
+            if (_SUBTITLES.Count == 0) _subtitleWait = line.delay;
+            _SUBTITLES.Enqueue(line);
+        }
+    }
+
+    private void UpdateSubtitles()
+    {
+        if (_SUBTITLES.Count == 0 && (_questGuide == null || !_questGuide.gameObject.activeSelf)) return;
+        if (_questGuide == null)
+        {
+            GameObject prefab = Resources.Load<GameObject>("Prefabs/UI/Quest/TutorialGuide");
+            if (prefab == null)
+            {
+                CLogger.Error("의뢰 자막에 필요한 TutorialGuide 프리팹이 없습니다.");
+                _SUBTITLES.Clear();
+                return;
+            }
+            _tutorialGuide = FindFirstObjectByType<CTutorialGuideView>();
+            _questGuide = Instantiate(prefab, transform).GetComponent<CTutorialGuideView>();
+        }
+
+        bool hidden = _isOpen || (_tutorialGuide != null && _tutorialGuide.IsSubtitleVisible);
+        _questGuide.SetHidden(hidden);
+        if (hidden || _questGuide.IsSubtitleVisible) return;
+        if (_SUBTITLES.Count == 0)
+        {
+            _questGuide.gameObject.SetActive(false);
+            return;
+        }
+
+        _subtitleWait -= Time.unscaledDeltaTime;
+        if (_subtitleWait > 0f) return;
+        _questGuide.gameObject.SetActive(true);
+        SQuestSubtitle line = _SUBTITLES.Dequeue();
+        _questGuide.Say(line.speaker, line.text);
+        if (_SUBTITLES.Count > 0) _subtitleWait = _SUBTITLES.Peek().delay;
+    }
+
+    private void ShowNode(CTalkNode node)
+    {
+        CollectChoices(node);
         _node = node;
         _lineIndex = 0;
         ShowLine(node.GetLine(0));

@@ -13,6 +13,10 @@ public class CTalkNpc : MonoBehaviour
     [SerializeField] private string _displayName = "바르가스";
     [SerializeField] private string _title = "길잡이";
 
+    [Header("대화 시작 방식")]
+    [SerializeField] private bool _overrideTopicOpening;
+    [SerializeField] private CTalkPresenter.ETopicOpening _topicOpening;
+
     [Header("대화 BGM")]
     [SerializeField] private EBackgroundSound _dialogueBgm = EBackgroundSound.DialogueBGM;
 
@@ -222,6 +226,11 @@ public class CTalkNpc : MonoBehaviour
     public void SetTalkable(bool isTalkable)
     {
         _isTalkable = isTalkable;
+    }
+
+    internal CTalkPresenter.ETopicOpening GetTopicOpening(CTalkPresenter.ETopicOpening mapOpening)
+    {
+        return _overrideTopicOpening ? _topicOpening : mapOpening;
     }
 
     internal CTalkScriptSO GetQuestTalk()

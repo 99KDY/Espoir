@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2a9cfc51bb93f24eab9de60c80fcaf6, type: 3}
+  m_Name: Talk 11
+  m_EditorClassIdentifier: 
+  _startNode: offer
+  _summonedStartNode: 
+  _nodes:
+  - id: offer
+    lines:
+    - "\uC654\uB098."
+    - "\uC774\uBC88\uC5D0\uB294 \uD558\uC218\uC778\uB4E4\uC744 10\uB9C8\uB9AC \uCC98\uCE58\uD574\uC8FC\uAC8C."
+    - "\uADF8\uB798\uC57C \uC0C9\uC695\uC758 \uAD70\uC8FC\uC758 \uD798\uC744 \uC5B4\uB290\uC815\uB3C4
+      \uC57D\uD654 \uC2DC\uD0A8 \uB4A4 \uC2F8\uC6B8 \uC218 \uC788\uC744\uD14C\uB2C8."
+    - "\uB098\uB294 \uC774\uACF3\uC5D0\uC11C \uAE30\uB2E4\uB9AC\uACE0 \uC788\uACA0\uB2E4."
+    ask: "\uBE68\uB9AC \uB2E4\uB140\uC640\uC92C\uC73C\uBA74 \uC88B\uACA0\uAD70."
+    choices:
+    - text: "\uC218\uB77D\uD558\uAE30"
+      to: accepted
+      questAction: 1
+    - text: "\uB098\uC911\uC5D0"
+      to: bye
+      questAction: 0
+    next: 
+    end: 0
+    dest: 
+  - id: report
+    lines: []
+    ask: "\uC654\uAD70."
+    choices:
+    - text: "\uBCF4\uACE0\uD558\uAE30"
+      to: done
+      questAction: 2
+    - text: "\uB098\uC911\uC5D0"
+      to: bye
+      questAction: 0
+    next: 
+    end: 0
+    dest: 
+  - id: accepted
+    lines:
+    - "\uB2E4\uB140\uC640\uB77C."
+    ask: 
+    choices: []
+    next: 
+    end: 1
+    dest: 
+  - id: progress
+    lines:
+    - .......
+    ask: 
+    choices: []
+    next: 
+    end: 1
+    dest: 
+  - id: done
+    lines:
+    - "\uB9CC\uC871\uC2A4\uB7FD\uAD70."
+    ask: 
+    choices: []
+    next: 
+    end: 1
+    dest: 
+  - id: bye
+    lines:
+    - .....
+    ask: 
+    choices: []
+    next: 
+    end: 1
+    dest: 
+  _questLink:
+    quest: {fileID: 11400000, guid: 36b1d2b8ff01c1d4f9c59b60ace0797c, type: 2}
+    offerNode: offer
+    progressNode: progress
+    reportNode: report
+    doneNode: done

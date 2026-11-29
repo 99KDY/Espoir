@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -60,6 +60,8 @@ public static class CQuestManager
         _player != null && _player.Skill != null ? _player.Skill.Leviathan : null;
 
     public static event Action<CQuestSO, CItemSO> SupplyFailed;
+
+    public static event Action<IReadOnlyList<SQuestSubtitle>> SubtitlesRequested;
 
     public static bool IsSupplyHeld { get; set; }
 
@@ -243,6 +245,7 @@ public static class CQuestManager
         _RECORDS[quest.QuestId] = record;
         _ACTIVE.Add(record);
         _version++;
+        if (quest.AcceptSubtitles?.Count > 0) SubtitlesRequested?.Invoke(quest.AcceptSubtitles);
         return true;
     }
 
@@ -281,6 +284,7 @@ public static class CQuestManager
         record.suppliedItems.Clear();
         _ACTIVE.Remove(record);
         _version++;
+        if (quest.ReportSubtitles?.Count > 0) SubtitlesRequested?.Invoke(quest.ReportSubtitles);
         return true;
     }
 
